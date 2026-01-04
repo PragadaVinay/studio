@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A scenic road winding through mountains towards a coast",
+      "imageUrl": "https://images.unsplash.com/photo-1595716911798-46ea8f1ba738?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzY2VuaWMlMjByb2FkfGVufDB8fHx8MTc2NzUxOTk2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scenic road"
+    },
+    {
+      "id": "hotel-1",
+      "description": "Exterior of a modern hotel with a pool",
+      "imageUrl": "https://images.unsplash.com/photo-1766852287368-01975b8ad3d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBob3RlbHxlbnwwfHx8fDE3Njc1MDgzMjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern hotel"
+    },
+    {
+      "id": "hotel-2",
+      "description": "A cozy boutique hotel lobby",
+      "imageUrl": "https://images.unsplash.com/photo-1593194632872-3d19dab6e278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3V0aXF1ZSUyMGhvdGVsfGVufDB8fHx8MTc2NzUyMzgxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boutique hotel"
+    },
+    {
+      "id": "hotel-3",
+      "description": "A budget-friendly motel exterior",
+      "imageUrl": "https://images.unsplash.com/photo-1712237454022-8dfe7ed9c3bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZnJpZW5kbHklMjBtb3RlbHxlbnwwfHx8fDE3Njc1MjM4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "friendly motel"
+    },
+    {
+      "id": "restaurant-1",
+      "description": "A fine dining restaurant with elegant table settings",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nfGVufDB8fHx8MTc2NzQ3ODQwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fine dining"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "A casual cafe with outdoor seating",
+      "imageUrl": "https://images.unsplash.com/photo-1485530230620-f7ccbb5db2ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXN1YWwlMjBjYWZlfGVufDB8fHx8MTc2NzQ3ODQwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "casual cafe"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "A bustling street food market stall",
+      "imageUrl": "https://images.unsplash.com/photo-1604200657090-ae45994b2451?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb29kJTIwbWFya2V0fGVufDB8fHx8MTc2NzQ0MzI4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food market"
+    },
+    {
+      "id": "agency-1",
+      "description": "A modern travel agency office front",
+      "imageUrl": "https://images.unsplash.com/photo-1504150558240-0b4fd8946624?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0cmF2ZWwlMjBhZ2VuY3l8ZW58MHx8fHwxNzY3NTIzODEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "travel agency"
+    },
+    {
+      "id": "agency-2",
+      "description": "A friendly travel agent assisting a customer",
+      "imageUrl": "https://images.unsplash.com/photo-1497302347632-904729bc24aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0cmF2ZWwlMjBhZ2VudHxlbnwwfHx8fDE3Njc1MjM4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "travel agent"
+    }
+  ]
 }
