@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { budgetTravelRecommendation } from '@/ai/flows/budget-travel-recommendation';
 import type { TravelPlan } from './types';
 import { MOCK_BUS_OPTIONS, MOCK_TRAIN_OPTIONS, MOCK_FLIGHT_OPTIONS, MOCK_HOTELS, MOCK_RESTAURANTS, MOCK_TRAVEL_AGENCIES, MOCK_REVIEWS } from './data';
+import { FUEL_PRICE_PER_LITER } from './constants';
 
 const formSchema = z.object({
   source: z.string().min(1, 'Source is required.'),
@@ -61,8 +62,8 @@ export async function getTravelPlan(prevState: any, formData: FormData) {
     const routeData = await routeResponse.json();
     const carRoute = routeData.paths[0];
 
-    // Simple fuel cost calculation (assumes 8L/100km and $1.5/L)
-    const fuelCost = (carRoute.distance / 1000) * 0.08 * 1.5;
+    // Simple fuel cost calculation (assumes 8L/100km and price from constants)
+    const fuelCost = (carRoute.distance / 1000) * 0.08 * FUEL_PRICE_PER_LITER;
 
     const results: TravelPlan = {
       car: {

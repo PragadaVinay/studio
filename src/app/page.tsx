@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect } from 'react';
@@ -15,6 +16,7 @@ import { Briefcase, Coins, MapPin } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 import { Separator } from '@/components/ui/separator';
 import { TravelAgencies } from '@/components/travel-agencies';
+import { CURRENCY_SYMBOL } from '@/lib/constants';
 
 const initialState = {
   results: null,
@@ -123,15 +125,15 @@ export default function HomePage() {
             <form action={formAction} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
               <div className="space-y-2">
                 <Label htmlFor="source">From</Label>
-                <Input id="source" name="source" placeholder="e.g., New York" required defaultValue="New York" />
+                <Input id="source" name="source" placeholder="e.g., New Delhi" required defaultValue="New Delhi" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="destination">To</Label>
-                <Input id="destination" name="destination" placeholder="e.g., Los Angeles" required defaultValue="Los Angeles" />
+                <Input id="destination" name="destination" placeholder="e.g., Mumbai" required defaultValue="Mumbai" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="budget">Budget ($)</Label>
-                <Input id="budget" name="budget" type="number" placeholder="e.g., 500" required defaultValue="500" />
+                <Label htmlFor="budget">Budget ({CURRENCY_SYMBOL})</Label>
+                <Input id="budget" name="budget" type="number" placeholder="e.g., 25000" required defaultValue="25000" />
               </div>
               <SubmitButton />
             </form>

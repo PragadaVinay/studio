@@ -1,3 +1,4 @@
+
 import type { BudgetTravelRecommendationOutput } from "@/ai/flows/budget-travel-recommendation";
 
 export type CarOption = {
@@ -43,7 +44,7 @@ export type Restaurant = {
   name: string;
   rating: number;
   cuisine: string;
-  priceRange: '$$$$' | '$$$' | '$$' | '$';
+  priceRange: '₹₹₹₹' | '₹₹₹' | '₹₹' | '₹';
   imageUrlId: string;
 };
 

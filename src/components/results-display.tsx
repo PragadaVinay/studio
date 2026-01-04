@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Star, Bus, Train, Plane, Car, Hotel as HotelIcon, Utensils, Lightbulb } from 'lucide-react';
 import { ReviewForm, ReviewsList } from './reviews';
+import { CURRENCY_SYMBOL } from '@/lib/constants';
 
 const StarRating = ({ rating, className }: { rating: number; className?: string }) => (
     <div className={`flex items-center gap-0.5 ${className}`}>
@@ -48,7 +49,7 @@ export function ResultsDisplay({ results }: { results: TravelPlan }) {
                     <span><strong>Transport:</strong> {rec.transportation}</span>
                     <span><strong>Accommodation:</strong> {rec.accommodation}</span>
                     <span><strong>Activities:</strong> {rec.activities}</span>
-                    <span><strong>Estimated Cost:</strong> ${rec.cost.toFixed(2)}</span>
+                    <span><strong>Estimated Cost:</strong> {CURRENCY_SYMBOL}{rec.cost.toFixed(2)}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -70,7 +71,7 @@ export function ResultsDisplay({ results }: { results: TravelPlan }) {
               <p><strong>Distance:</strong> {formatDistance(car.distance)}</p>
               <p><strong>Travel Time:</strong> {formatDuration(car.time)}</p>
             </div>
-            <p className="text-lg font-bold">${car.cost.toFixed(2)} <span className="text-sm font-normal text-muted-foreground">Est. Fuel</span></p>
+            <p className="text-lg font-bold">{CURRENCY_SYMBOL}{car.cost.toFixed(2)} <span className="text-sm font-normal text-muted-foreground">Est. Fuel</span></p>
           </CardContent>
         </Card>
         
@@ -92,7 +93,7 @@ export function ResultsDisplay({ results }: { results: TravelPlan }) {
                     {transport.type === 'flight' && <Badge variant={option.direct ? "default" : "secondary"} className="ml-2">{option.direct ? 'Direct' : 'Connecting'}</Badge>}
                     </p>
                   </div>
-                  <p className="text-lg font-bold">${option.cost.toFixed(2)}</p>
+                  <p className="text-lg font-bold">{CURRENCY_SYMBOL}{option.cost.toFixed(2)}</p>
                 </div>
               ))}
             </CardContent>
@@ -118,7 +119,7 @@ export function ResultsDisplay({ results }: { results: TravelPlan }) {
                      <StarRating rating={hotel.rating} />
                   </CardHeader>
                   <CardContent>
-                    <p className="text-lg font-semibold">${hotel.pricePerNight} <span className="text-sm font-normal text-muted-foreground">/ night</span></p>
+                    <p className="text-lg font-semibold">{CURRENCY_SYMBOL}{hotel.pricePerNight} <span className="text-sm font-normal text-muted-foreground">/ night</span></p>
                   </CardContent>
                 </Card>
               )
