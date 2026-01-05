@@ -10,7 +10,6 @@ import { FUEL_PRICE_PER_LITER } from './constants';
 const formSchema = z.object({
   source: z.string().min(1, 'Source is required.'),
   destination: z.string().min(1, 'Destination is required.'),
-  budget: z.coerce.number().positive('Budget must be a positive number.'),
 });
 
 const API_KEY = '7f9afc46-a2ed-4c20-9913-07e08cb247f0';
@@ -34,46 +33,49 @@ export async function getTravelPlan(prevState: any, formData: FormData) {
     const validatedFields = formSchema.safeParse({
       source: formData.get('source'),
       destination: formData.get('destination'),
-      budget: formData.get('budget'),
     });
 
     if (!validatedFields.success) {
-      return { ...prevState, error: validatedFields.error.flatten().fieldErrors, results: null, pending: false };
+      return { ...prevState, error: validatedFields.error.flatten().fieldErrors, results: null };
     }
 
-    const { source, destination, budget } = validatedFields.data;
+    const { source, destination } = validatedFields.data;
+
+    // Use a high budget to get all possible AI recommendations initially
+    const highBudgetForInitialSearch = 999999;
 
     const [sourcePoint, destPoint, aiRecommendations] = await Promise.all([
       geocode(source),
       geocode(destination),
-      budgetTravelRecommendation({ budget, source, destination }),
+      budgetTravelRecommendation({ budget: highBudgetForInitialSearch, source, destination }),
     ]);
 
     if (!sourcePoint || !destPoint) {
-      return { ...prevState, error: 'Could not find one or both locations. Please be more specific.', results: null, pending: false };
+      return { ...prevState, error: 'Could not find one or both locations. Please be more specific.', results: null };
     }
 
     const routeResponse = await fetch(
       `https://graphhopper.com/api/1/route?point=${sourcePoint.lat},${sourcePoint.lng}&point=${destPoint.lat},${destPoint.lng}&vehicle=car&key=${API_KEY}&calc_points=false&details=road_class&details=surface`
     );
-    if (!routeResponse.ok) {
-      return { ...prevState, error: 'Failed to calculate route.', results: null, pending: false };
+    
+    let carRouteData = null;
+    if (routeResponse.ok) {
+        const routeData = await routeResponse.json();
+        const carRoute = routeData.paths[0];
+        const fuelCostMin = (carRoute.distance / 1000) * 0.07 * FUEL_PRICE_PER_LITER;
+        const fuelCostMax = (carRoute.distance / 1000) * 0.09 * FUEL_PRICE_PER_LITER;
+        carRouteData = {
+             distance: carRoute.distance, // in meters
+             time: carRoute.time, // in milliseconds
+             cost: { min: fuelCostMin, max: fuelCostMax },
+        }
     }
-    const routeData = await routeResponse.json();
-    const carRoute = routeData.paths[0];
-
-    // Simple fuel cost calculation (assumes 8L/100km and price from constants)
-    const fuelCost = (carRoute.distance / 1000) * 0.08 * FUEL_PRICE_PER_LITER;
 
     const results: TravelPlan = {
-      car: {
-        distance: carRoute.distance, // in meters
-        time: carRoute.time, // in milliseconds
-        cost: fuelCost,
-      },
-      bus: MOCK_BUS_OPTIONS,
-      train: MOCK_TRAIN_OPTIONS,
-      flight: MOCK_FLIGHT_OPTIONS,
+      car: carRouteData,
+      bus: Math.random() > 0.3 ? MOCK_BUS_OPTIONS : [], // Simulate not always having options
+      train: Math.random() > 0.3 ? MOCK_TRAIN_OPTIONS : [],
+      flight: Math.random() > 0.3 ? MOCK_FLIGHT_OPTIONS : [],
       aiRecommendations: aiRecommendations.recommendations,
       hotels: MOCK_HOTELS,
       restaurants: MOCK_RESTAURANTS,
@@ -81,11 +83,11 @@ export async function getTravelPlan(prevState: any, formData: FormData) {
       reviews: MOCK_REVIEWS,
     };
 
-    return { ...prevState, error: null, results, pending: false };
+    return { ...prevState, error: null, results };
   } catch (error) {
     console.error('Error in getTravelPlan:', error);
     const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
-    return { ...prevState, error: `Server error: ${errorMessage}`, results: null, pending: false };
+    return { ...prevState, error: `Server error: ${errorMessage}`, results: null };
   }
 }
 

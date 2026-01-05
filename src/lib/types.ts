@@ -1,17 +1,22 @@
 
 import type { BudgetTravelRecommendationOutput } from "@/ai/flows/budget-travel-recommendation";
 
+type PriceRange = {
+    min: number;
+    max: number;
+}
+
 export type CarOption = {
   distance: number; // in meters
   time: number; // in milliseconds
-  cost: number;
+  cost: PriceRange;
 };
 
 export type BusOption = {
   id: string;
   provider: string;
   duration: number;
-  cost: number;
+  cost: PriceRange;
   stops: number;
 };
 
@@ -19,7 +24,7 @@ export type TrainOption = {
   id: string;
   provider: string;
   duration: number;
-  cost: number;
+  cost: PriceRange;
   class: 'Economy' | 'Business' | 'First';
 };
 
@@ -27,7 +32,7 @@ export type FlightOption = {
   id: string;
   provider: string;
   duration: number;
-  cost: number;
+  cost: PriceRange;
   direct: boolean;
 };
 
@@ -35,7 +40,7 @@ export type Hotel = {
   id: string;
   name: string;
   rating: number;
-  pricePerNight: number;
+  pricePerNight: PriceRange;
   imageUrlId: string;
 };
 
@@ -67,7 +72,7 @@ export type Review = {
 
 
 export type TravelPlan = {
-  car: CarOption;
+  car: CarOption | null;
   bus: BusOption[];
   train: TrainOption[];
   flight: FlightOption[];

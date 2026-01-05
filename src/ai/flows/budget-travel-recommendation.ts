@@ -21,12 +21,12 @@ const TravelOptionSchema = z.object({
   transportation: z.string().describe('The mode of transportation.'),
   accommodation: z.string().describe('Type of accomodation'),
   activities: z.string().describe('The activities that can be done'),
-  cost: z.number().describe('The cost of the travel option.'),
+  cost: z.number().describe('The estimated cost of the travel option.'),
   summary: z.string().describe('A summary of why this travel option is recommended.'),
 });
 
 const BudgetTravelRecommendationOutputSchema = z.object({
-  recommendations: z.array(TravelOptionSchema).describe('A prioritized list of travel options that fit within the budget.'),
+  recommendations: z.array(TravelOptionSchema).describe('A prioritized list of travel options that fit within the budget. If no options are found, return an empty array.'),
 });
 export type BudgetTravelRecommendationOutput = z.infer<typeof BudgetTravelRecommendationOutputSchema>;
 
@@ -44,7 +44,7 @@ const prompt = ai.definePrompt({
 
   Each travel option should include a summary of why it is recommended, considering factors like cost-effectiveness, convenience, and unique experiences.
 
-  Ensure that the recommendations are realistic and take into account the typical costs associated with travel.
+  Ensure that the recommendations are realistic and take into account the typical costs associated with travel. If you cannot find any recommendations that fit the budget, return an empty "recommendations" array.
 
   Return the results in the following JSON format:
   {{#json recommendations}}
